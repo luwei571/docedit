@@ -1,0 +1,29 @@
+[Unit]
+Description=DocEdit mPDF queue worker
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=nginx
+Group=nginx
+WorkingDirectory=/var/www/docedit
+
+# 把数据库密码放在 /etc/docedit-worker.env，权限 600，不要写进仓库。
+EnvironmentFile=/etc/docedit-worker.env
+Environment=DOCEDIT_DATA_DIR=/var/lib/docedit-data
+Environment=DOCEDIT_PDF_ENGINE=mpdf
+
+ExecStart=/usr/bin/php /var/www/docedit/tools/worker.php
+Restart=always
+RestartSec=3
+Nice=10
+TimeoutStopSec=30
+
+# 小站限制：mPDF 单进程，最多占 512M；2C4G 上足够。
+MemoryMax=512M
+MemoryHigh=384M
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

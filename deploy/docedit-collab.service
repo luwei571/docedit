@@ -1,0 +1,23 @@
+[Unit]
+Description=DocEdit Yjs collaboration server
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=nginx
+Group=nginx
+WorkingDirectory=/var/www/docedit/collab-server
+Environment=COLLAB_PORT=8083
+# 协同密钥放在 Web 根之外；PHP 与 Node 必须读同一个文件。
+Environment=DOCEDIT_DATA_DIR=/var/lib/docedit-data
+# Node 用内部回环地址向 PHP 查询审阅闸门，不要走公网域名/TLS。
+# 该端口只在 127.0.0.1 监听；即使 80 全站跳 HTTPS，也不会被重定向。
+Environment=COLLAB_GATE_URL=http://127.0.0.1:8099/collab_gate.php
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

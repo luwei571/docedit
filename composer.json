@@ -1,0 +1,20 @@
+{
+  "name": "docedit/docedit",
+  "description": "低配版在线文档编辑站：Nginx + PHP-FPM + MySQL + Node 协同 + mPDF 队列",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-gd": "*",
+    "ext-mbstring": "*",
+    "ext-pdo_mysql": "*",
+    "ext-zip": "*",
+    "mpdf/mpdf": "^8.2",
+    "phpmailer/phpmailer": "^6.10",
+    "smalot/pdfparser": "^2.12"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

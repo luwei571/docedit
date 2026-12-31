@@ -1,0 +1,23 @@
+# 依赖
+/vendor/
+/node_modules/
+/collab-server/node_modules/
+/tools/tiptap-build/node_modules/
+/composer.phar
+
+# 运行期数据
+/logs/
+/storage/
+/tmp/
+*.log
+
+# 本地环境
+.env
+*.local.php
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.orig
